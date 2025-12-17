@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Minecraft Server</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 1em;
+      background-color: #f0f0f0;
+      color: #333;
+    }
+    header, section {
+      background: white;
+      padding: 1em;
+      margin-bottom: 1em;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+    .server-status {
+      font-weight: bold;
+      color: green;
+    }
+    .server-status.offline {
+      color: red;
+    }
+    a.download-btn {
+      display: inline-block;
+      background-color: #3498db;
+      color: white;
+      padding: 0.5em 1em;
+      text-decoration: none;
+      border-radius: 3px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to Our Minecraft Server!</h1>
+    <p><strong>Server IP:</strong> play.yourserver.com</p>
+  </header>
+
+  <section>
+    <h2>Server Rules</h2>
+    <ul>
+      <li>No griefing</li>
+      <li>No hate speech or offensive language</li>
+      <li>Be respectful to other players</li>
+      <li>No cheating or using exploits</li>
+      <li>Have fun!</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Download Client</h2>
+    <a href="https://link-to-your-client-download.com" class="download-btn" target="_blank" rel="noopener noreferrer">Download Here</a>
+  </section>
+
+  <section>
+    <h2>Server Status</h2>
+    <p id="status" class="server-status">Checking server status...</p>
+  </section>
+
+  <script>
+    // Simple server status check (using a public Minecraft server API)
+    // Replace "play.yourserver.com" and port if needed
+    async function checkServerStatus() {
+      const statusEl = document.getElementById('status');
+      try {
+        const response = await fetch('https://api.mcsrvstat.us/2/play.yourserver.com');
+        const data = await response.json();
+
+        if(data.online) {
+          statusEl.textContent = `Online — ${data.players.online} / ${data.players.max} players`;
+          statusEl.classList.remove('offline');
+        } else {
+          statusEl.textContent = 'Offline';
+          statusEl.classList.add('offline');
+        }
+      } catch(e) {
+        statusEl.textContent = 'Unable to fetch server status.';
+        statusEl.classList.add('offline');
+      }
+    }
+
+    checkServerStatus();
+  </script>
+</body>
+</html>
